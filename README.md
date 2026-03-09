@@ -1,50 +1,54 @@
-# Welcome to your Expo app 👋
+# Task Tracker
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A small mobile app for managing a list of tasks. Built with **Expo**, **React Native**, and **TypeScript**.
 
-## Get started
+## Features
 
-1. Install dependencies
+- **View tasks** — List all tasks with title and completion state
+- **Add tasks** — Input + Add button; empty or whitespace-only entries are rejected with feedback
+- **Toggle completion** — Checkbox per task to mark complete/incomplete
+- **Filter** — Tabs: **All** | **Active** | **Completed**
+- **Persistence** — Tasks saved locally with AsyncStorage and survive app restarts
+
+## Setup
+
+1. Install dependencies:
 
    ```bash
-   npm install
+   yarn install
    ```
 
-2. Start the app
+2. Start the app:
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+3. Run on a device or simulator:
+   - Press `a` for Android emulator
+   - Press `i` for iOS simulator
+   - Or scan the QR code with Expo Go on your phone
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Libraries used
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+| Library | Purpose |
+|--------|---------|
+| **Expo** | Tooling, build, and dev experience |
+| **React Native** | Cross-platform UI |
+| **TypeScript** | Type safety and maintainability |
+| **Expo Router** | File-based navigation |
+| **@react-native-async-storage/async-storage** | Local persistence for tasks |
 
-## Get a fresh project
+## Architecture overview
 
-When you're ready, run:
+- **Theme** — Central light/dark theme in `theme/` (colors, ThemeProvider, `useTheme()`). Follows system color scheme.
+- **Components** — Reusable UI (Button, TextInput, Container) and task-specific pieces (TaskItem, TaskInput, TaskList, FilterTabs, EmptyState). Styles in co-located `.styles.ts` files.
+- **State** — React state only; `useTasks()` hook holds task list, filter, and AsyncStorage load/save.
+- **Persistence** — Key `@TaskTracker:tasks`; JSON array of `{ id, title, completed }`. Load on mount, save when tasks change.
 
-```bash
-npm run reset-project
-```
+## Future improvements
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- Delete task
+- Edit task title
+- Categories or tags
+- Cloud sync or backup
